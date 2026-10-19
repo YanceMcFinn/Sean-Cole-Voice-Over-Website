@@ -1,50 +1,82 @@
-import { Download, Gamepad2, Tv, GraduationCap, Award } from 'lucide-react';
+import { Mic, Download, Gamepad2, Tv, GraduationCap, Award } from 'lucide-react';
 
 // DATA STRUCTURES
+
+const ROLE_COLOR_BANK = [
+  { text: "text-pink-400", border: "border-pink-500", bg: "bg-pink-400" },
+  { text: "text-cyan-400", border: "border-cyan-400", bg: "bg-cyan-400" },
+  { text: "text-amber-400", border: "border-amber-400", bg: "bg-amber-400" },
+  { text: "text-fuchsia-400", border: "border-fuchsia-400", bg: "bg-fuchsia-400" },
+  { text: "text-emerald-400", border: "border-emerald-400", bg: "bg-emerald-400" },
+  { text: "text-orange-400", border: "border-orange-400", bg: "bg-orange-400" },
+]
+
 const GAME_CREDITS = [
   {
-    title: "CYBER-STRIKE RPG",
-    role: "Dr. Vane",
-    roleNote: "(Lead Villain)",
+    title: "Baxverse All Stars",
+    role: "Nieve the White Dog",
+    roleNote: "",
     roleColor: "text-pink-400",
-    studio: "Indie Interactive Studios",
+    production: "BaxterStellar",
     year: "2025"
-  },
-  {
-    title: "NEON LEGENDS: BRAWL",
-    role: "Blitz & Commander Jax",
-    roleNote: "(Playable Fighters)",
-    roleColor: "text-cyan-400",
-    studio: "Apex Games",
-    year: "2024"
-  },
-  {
-    title: "DUNGEON DELVERS",
-    role: "Goblin Trader & Orc Berserker",
-    roleNote: "(NPCs / Battle Sounds)",
-    roleColor: "text-yellow-400",
-    studio: "Mythic Quest Labs",
-    year: "2023"
   }
 ];
 
 const ANIMATION_CREDITS = [
   {
-    title: "STARLIGHT QUEST",
-    role: "Gimble",
-    roleNote: "(Series Regular)",
+    title: "Tales From Space",
+    role: "Repairman",
+    roleNote:"",
     roleColor: "text-pink-400",
-    studio: "Web Animation Series",
-    year: "2024–Present"
+    production: "Web Animation Series",
+    year: "2025"
+  }
+];
+
+const PODCAST_CREDITS = [
+  {
+    title: "Curse of The Mummy",
+    role: "Gimble",
+    roleNote: "",
+    production: "Goosebumps Audiobooks!",
+    year: "2025"
   },
   {
-    title: "MECHA GUARDIANS (ANIME DUB)",
-    role: "Kenji",
-    roleNote: "(Supporting / ADR Sync)",
-    roleColor: "text-cyan-400",
-    studio: "Global Dubbing Network",
-    year: "2024"
+    title: "The Hulk: Apex Prey",
+    role: "Samuel Sterns/The Leader",
+    roleNote: "",
+    production: "Audio Anomaly",
+    year: "2025"
+  },
+   {
+    title: "Neon City",
+    role: "Spike Sanders",
+    roleNote: "",
+    production: "SimpleToons",
+    year: "2025"
+  },
+   {
+    title: "Leftovers At The End Of The World",
+    role: "Baxter",
+    roleNote: "",
+    production: "Kennedi Rianne",
+    year: "2025"
+  },
+   {
+    title: "LIMITS",
+    role: "Elemax",
+    roleNote: "",
+    production: "Nicholas Gatlin",
+    year: "2025"
+  },
+   {
+    title: "Tales From The Janitor",
+    role: "Old Man",
+    roleNote: "",
+    production: "Bone13",
+    year: "2025"
   }
+
 ];
 
 const TRAINING_DATA = [
@@ -99,8 +131,64 @@ export default function Resume() {
       {/* LIST RESUME CONTENT */}
       <section className="w-full bg-indigo-950 py-16 border-b-4 border-indigo-900">
         <div className="max-w-5xl mx-auto px-6 space-y-16">
+
+          {/* CATEGORY 1: AUDIO DRAMAS/PODCASTS */}
+          <div>
+            <div className="flex items-center gap-3 border-b-4 border-emerald-400 pb-3 mb-6">
+              <Mic className="w-8 h-8 text-emerald-400" />
+              <h2 className="text-2xl md:text-3xl font-black text-white uppercase tracking-tight">
+                AUDIO DRAMAS/PODCASTS
+              </h2>
+            </div>
+
+            <ul className="divide-y-2 divide-indigo-900/80 text-indigo-100 font-sans">
+              {PODCAST_CREDITS.map((item, idx) => {
+                const colors = ROLE_COLOR_BANK[idx % ROLE_COLOR_BANK.length];
+                return (
+                <li key={idx} className="py-4 flex flex-col md:flex-row md:items-center justify-between gap-2 hover:bg-indigo-900/30 px-3 rounded-lg transition-colors">
+                  <div>
+                    <span className="font-heading font-black text-lg text-white">{item.title.toUpperCase()}</span>
+                    <span className="mx-2 text-indigo-500 hidden md:inline">•</span>
+                    <span className={`font-bold ${colors.text} block md:inline`}>
+                      Role: {item.role} <span className="text-indigo-300 font-normal">{item.roleNote}</span>
+                    </span>
+                  </div>
+                  <div className="text-xs font-bold text-indigo-400 uppercase tracking-wider shrink-0">
+                    {item.production}
+                  </div>
+                </li>
+              )})}
+            </ul>
+          </div>
           
-          {/* CATEGORY 1: VIDEO GAMES */}
+          {/* CATEGORY 2: ANIMATION & DUBBING */}
+          <div>
+            <div className="flex items-center gap-3 border-b-4 border-pink-500 pb-3 mb-6">
+              <Tv className="w-8 h-8 text-pink-500" />
+              <h2 className="text-2xl md:text-3xl font-black text-white uppercase tracking-tight">
+                ANIMATION & DUBBING
+              </h2>
+            </div>
+
+            <ul className="divide-y-2 divide-indigo-900/80 text-indigo-100 font-sans">
+              {ANIMATION_CREDITS.map((item, idx) => (
+                <li key={idx} className="py-4 flex flex-col md:flex-row md:items-center justify-between gap-2 hover:bg-indigo-900/30 px-3 rounded-lg transition-colors">
+                  <div>
+                    <span className="font-heading font-black text-lg text-white">{item.title}</span>
+                    <span className="mx-2 text-indigo-500 hidden md:inline">•</span>
+                    <span className={`font-bold ${item.roleColor} block md:inline`}>
+                      Role: {item.role} <span className="text-indigo-300 font-normal">{item.roleNote}</span>
+                    </span>
+                  </div>
+                  <div className="text-xs font-bold text-indigo-400 uppercase tracking-wider shrink-0">
+                    {item.production}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* CATEGORY 3: VIDEO GAMES */}
           <div>
             <div className="flex items-center gap-3 border-b-4 border-yellow-400 pb-3 mb-6">
               <Gamepad2 className="w-8 h-8 text-yellow-400" />
@@ -127,34 +215,7 @@ export default function Resume() {
             </ul>
           </div>
 
-          {/* CATEGORY 2: ANIMATION & DUBBING */}
-          <div>
-            <div className="flex items-center gap-3 border-b-4 border-pink-500 pb-3 mb-6">
-              <Tv className="w-8 h-8 text-pink-500" />
-              <h2 className="text-2xl md:text-3xl font-black text-white uppercase tracking-tight">
-                ANIMATION & DUBBING
-              </h2>
-            </div>
-
-            <ul className="divide-y-2 divide-indigo-900/80 text-indigo-100 font-sans">
-              {ANIMATION_CREDITS.map((item, idx) => (
-                <li key={idx} className="py-4 flex flex-col md:flex-row md:items-center justify-between gap-2 hover:bg-indigo-900/30 px-3 rounded-lg transition-colors">
-                  <div>
-                    <span className="font-heading font-black text-lg text-white">{item.title}</span>
-                    <span className="mx-2 text-indigo-500 hidden md:inline">•</span>
-                    <span className={`font-bold ${item.roleColor} block md:inline`}>
-                      Role: {item.role} <span className="text-indigo-300 font-normal">{item.roleNote}</span>
-                    </span>
-                  </div>
-                  <div className="text-xs font-bold text-indigo-400 uppercase tracking-wider shrink-0">
-                    {item.studio} <span className="text-yellow-400 font-black ml-2">{item.year}</span>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* CATEGORY 3: TRAINING & EDUCATION */}
+          {/* CATEGORY 4: TRAINING & EDUCATION */}
           <div>
             <div className="flex items-center gap-3 border-b-4 border-cyan-400 pb-3 mb-6">
               <GraduationCap className="w-8 h-8 text-cyan-400" />
@@ -175,7 +236,7 @@ export default function Resume() {
             </ul>
           </div>
 
-          {/* CATEGORY 4: SPECIAL SKILLS & ACCENTS */}
+          {/* CATEGORY 5: SPECIAL SKILLS & ACCENTS */}
           <div>
             <div className="flex items-center gap-3 border-b-4 border-indigo-700 pb-3 mb-6">
               <Award className="w-8 h-8 text-indigo-300" />
