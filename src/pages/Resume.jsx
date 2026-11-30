@@ -3,12 +3,12 @@ import { Mic, Download, Gamepad2, Tv, GraduationCap, Award } from 'lucide-react'
 // DATA STRUCTURES
 
 const ROLE_COLOR_BANK = [
-  { text: "text-pink-400", border: "border-pink-500", bg: "bg-pink-400" },
-  { text: "text-cyan-400", border: "border-cyan-400", bg: "bg-cyan-400" },
-  { text: "text-amber-400", border: "border-amber-400", bg: "bg-amber-400" },
-  { text: "text-fuchsia-400", border: "border-fuchsia-400", bg: "bg-fuchsia-400" },
-  { text: "text-emerald-400", border: "border-emerald-400", bg: "bg-emerald-400" },
-  { text: "text-orange-400", border: "border-orange-400", bg: "bg-orange-400" },
+  { text: "text-pink-500", border: "border-pink-500", bg: "bg-pink-500" },
+  { text: "text-cyan-500", border: "border-cyan-500", bg: "bg-cyan-500" },
+  { text: "text-amber-500", border: "border-amber-500", bg: "bg-amber-500" },
+  { text: "text-fuchsia-500", border: "border-fuchsia-500", bg: "bg-fuchsia-500" },
+  { text: "text-emerald-500", border: "border-emerald-500", bg: "bg-emerald-500" },
+  { text: "text-orange-500", border: "border-orange-500", bg: "bg-orange-500" },
 ]
 
 const GAME_CREDITS = [
@@ -27,16 +27,29 @@ const ANIMATION_CREDITS = [
     title: "Tales From Space",
     role: "Repairman",
     roleNote:"",
-    roleColor: "text-pink-400",
     production: "Web Animation Series",
     year: "2025"
+  },
+  {
+    title: "Ironroth: Episode 4 - Broken Ties",
+    role: "Commander James Felstone",
+    roleNote:"",
+    production: "SirThompshire",
+    year: "2026"
+  },
+  {
+    title: "Parasite Eve II In a Nutshell",
+    role: "Kyle Madigan",
+    roleNote:"",
+    production: "RABtoons",
+    year: "2026"
   }
 ];
 
 const PODCAST_CREDITS = [
   {
     title: "Curse of The Mummy",
-    role: "Gimble",
+    role: "Uncle Ben",
     roleNote: "",
     production: "Goosebumps Audiobooks!",
     year: "2025"
@@ -171,12 +184,14 @@ export default function Resume() {
             </div>
 
             <ul className="divide-y-2 divide-indigo-900/80 text-indigo-100 font-sans">
-              {ANIMATION_CREDITS.map((item, idx) => (
+              {ANIMATION_CREDITS.map((item, idx) => {
+                 const colors = ROLE_COLOR_BANK[idx % ROLE_COLOR_BANK.length]
+                return (
                 <li key={idx} className="py-4 flex flex-col md:flex-row md:items-center justify-between gap-2 hover:bg-indigo-900/30 px-3 rounded-lg transition-colors">
                   <div>
-                    <span className="font-heading font-black text-lg text-white">{item.title}</span>
+                    <span className="font-heading font-black text-lg text-white">{item.title.toUpperCase()}</span>
                     <span className="mx-2 text-indigo-500 hidden md:inline">•</span>
-                    <span className={`font-bold ${item.roleColor} block md:inline`}>
+                    <span className={`font-bold ${colors.text} block md:inline`}>
                       Role: {item.role} <span className="text-indigo-300 font-normal">{item.roleNote}</span>
                     </span>
                   </div>
@@ -184,7 +199,7 @@ export default function Resume() {
                     {item.production}
                   </div>
                 </li>
-              ))}
+              )})}
             </ul>
           </div>
 

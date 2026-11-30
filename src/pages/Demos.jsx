@@ -1,8 +1,36 @@
 import DemoCard from '../components/DemoCard';
 import VideoCard from '../components/VideoCard';
+import VideoModal from '../components/VideoModal';
+
 import { Film, Mic } from 'lucide-react';
 
+import { useState } from 'react';
+const COLOR_BANK = [
+  { text: "text-pink-500", border: "border-pink-500", bg: "bg-pink-500", shadowColor: "shadow-pink-500"},
+  { text: "text-cyan-500", border: "border-cyan-500", bg: "bg-cyan-500", shadowColor: "shadow-cyan-500"},
+  { text: "text-amber-500", border: "border-amber-500", bg: "bg-amber-500", shadowColor: "amber-500"},
+  { text: "text-fuchsia-500", border: "border-fuchsia-500", bg: "bg-fuchsia-500", shadowColor: "fuchsia-500"},
+  { text: "text-emerald-500", border: "border-emerald-500", bg: "bg-emerald-500", shadowColor: "emerald-500"}
+]
+
+const VIDEO_ROLES = [
+  {
+    title: "Parasite Eve II In A Nutshell",
+    characterRole: "Kyle Madigan",
+    startTime: 563,
+    youtubeId: "xA5kyiaokn8"
+  },
+  {
+    title: "Ironroth: Episode 4 - Broken Ties",
+    characterRole: "Commander James Felstone",
+    startTime: 992,
+    youtubeId: "N1VifEgP-V0"
+  }
+]
+
 export default function Demos() {
+  const [activeVideo, setActiveVideo] = useState(null);
+
   return (
     <div>
       {/* HEADER SECTION */}
@@ -22,7 +50,12 @@ export default function Demos() {
               AUDIO REELS
             </h2>
           </div>
-
+          <div className="w-full rounded-xl bg-white/25 border-2 border-white p-8 flex items-center">
+            <h2 className="mx-auto text-xl md:text-3xl font-black uppercase tracking-tight text-white/50">
+              COMING SOON!
+            </h2>
+          </div>
+{/*
           <div className="grid gap-8 md:grid-cols-2">
             <DemoCard 
               title="ANIMATION & CARTOONS" 
@@ -34,9 +67,10 @@ export default function Demos() {
               description="Dark villains, battle grunts, monsters, and tactical sci-fi leads."
               audioSrc="/demos/gaming-reel.mp3" 
               borderColor="border-cyan-400" 
-              shadowColor="rgba(34,211,238,1)" 
+              shadowColor="rgba(250, 204, 21,1)" 
             />
           </div>
+          */}
         </div>
       </section>
 
@@ -55,34 +89,30 @@ export default function Demos() {
 
           {/* Responsive Video Grid */}
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <VideoCard 
-              title="Cyber-Strike RPG Trailer"
-              characterRole="Role: Dr. Vane (Lead Villain)"
-              youtubeEmbedUrl="https://www.youtube.com/embed/dQw4w9WgXcQ"
-              borderColor="border-pink-500"
-              shadowColor="rgba(236,72,153,1)"
-              tagBg="bg-pink-400"
-            />
 
-            <VideoCard 
-              title="Starlight Quest - Episode 1"
-              characterRole="Role: Gimble the Goblin"
-              youtubeEmbedUrl="https://www.youtube.com/embed/dQw4w9WgXcQ"
-              borderColor="border-cyan-400"
-              shadowColor="rgba(34,211,238,1)"
-              tagBg="bg-cyan-400"
-            />
+            {/*map function for video grid*/}
+            {VIDEO_ROLES.map((item, idx) => {
+                const color = COLOR_BANK[idx % COLOR_BANK.length];
+                return (
+               <VideoCard 
+              title={item.title}
+              characterRole={item.characterRole}
+              youtubeEmbedUrl={item.youtubeEmbedUrl}
+              borderColor={color.border}
+              shadowColor={color.shadowColor}
+              tagBg={color.bg}
+              youtubeId={item.youtubeId}
 
-            <VideoCard 
-              title="Indie Anime Dub Scene"
-              characterRole="Role: Heroic Lead"
-              youtubeEmbedUrl="https://www.youtube.com/embed/dQw4w9WgXcQ"
-              borderColor="border-yellow-400"
-              shadowColor="rgba(250,204,21,1)"
-              tagBg="bg-yellow-400"
+              onSelect={() => setActiveVideo(item)}
             />
+              )})}
+             
           </div>
         </div>
+        <VideoModal
+        video={activeVideo}
+        onClose={() => setActiveVideo(null)}
+      />
       </section>
     </div>
   );
