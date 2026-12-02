@@ -15,8 +15,6 @@ const GAME_CREDITS = [
   {
     title: "Baxverse All Stars",
     role: "Nieve the White Dog",
-    roleNote: "",
-    roleColor: "text-pink-400",
     production: "BaxterStellar",
     year: "2025"
   }
@@ -27,11 +25,11 @@ const ANIMATION_CREDITS = [
     title: "Tales From Space",
     role: "Repairman",
     roleNote:"",
-    production: "Web Animation Series",
+    production: "Tellinallfilms",
     year: "2025"
   },
   {
-    title: "Ironroth: Episode 4 - Broken Ties",
+    title: "Ironroth",
     role: "Commander James Felstone",
     roleNote:"",
     production: "SirThompshire",
@@ -94,29 +92,51 @@ const PODCAST_CREDITS = [
 
 const TRAINING_DATA = [
   {
-    course: "Character Voice Acting Masterclass",
-    highlightColor: "text-yellow-400",
-    school: "Voice Masters Academy",
-    instructor: "Instructor: Jane Doe"
+    course: "Audio Engineering for Voice Actors",
+    school: "Closing Credits",
+    instructor: "Instructors: Tony Wijs & Laneth Sffarlenn"
   },
   {
-    course: "Video Game & ADR Dubbing Intensive",
-    highlightColor: "text-pink-400",
-    school: "Edge Studio NYC",
-    instructor: "Instructor: John Smith"
+    course: "Demo Engineering",
+    school: "Closing Credits",
+    instructor: "Instructors: Tony Wijs & Laneth Sffarlenn"
+  },
+   {
+    course: "Improvisation",
+    school: "Closing Credits",
+    instructor: "Instructor: June Yoon"
   },
   {
-    course: "Improv & Character Creation",
-    highlightColor: "text-cyan-400",
-    school: "Upright Citizens Brigade (UCB)",
-    instructor: "Core Program"
-  }
+    course: "Voice Acting 101",
+    school: "Closing Credits",
+    instructor: "Instructor: Jamil Burger"
+  },
+  {
+    course: "Voice Acting 201",
+    school: "Closing Credits",
+    instructor: "Instructor: Joe Goffeney"
+  },
+  {
+    course: "Motivate Your Career",
+    school: "Closing Credits",
+    instructor: "Instructor: Deb Munro"
+  },
+  {
+    course: "Character Voices and Thinking Outside The Box",
+    school: "Closing Credits",
+    instructor: "Instructor: Timothy Banfield"
+  },
+  {
+    course: "Game Mode: Acting for Video Games",
+    school: "Closing Credits",
+    instructor: "Instructor: Chris Okawa"
+  },
 ];
 
 const SKILLS_DATA = [
-  { label: "Vocal Range", color: "text-yellow-400", detail: "Tenor / Baritone (Youthful to Gravelly Villain)" },
-  { label: "Performance", color: "text-pink-400", detail: "Creature Sounds, Death Screams, Battle Cries, Fast Lip-Sync / ADR Matching" },
-  { label: "Dialects", color: "text-cyan-400", detail: "Standard American, UK Received Pronunciation, Transatlantic, Southern US" }
+  /*{ label: "Vocal Range", color: "text-yellow-400", detail: "Tenor / Baritone (Youthful to Gravelly Villain)" },*/
+  { label: "Performance", color: "text-pink-400", detail: "Creature Sounds, Death Screams, Battle Cries" },
+  { label: "Dialects", color: "text-cyan-400", detail: "Standard American, British, Russian, Transatlantic, Southern US, New York" }
 ];
 
 export default function Resume() {
@@ -213,20 +233,23 @@ export default function Resume() {
             </div>
 
             <ul className="divide-y-2 divide-indigo-900/80 text-indigo-100 font-sans">
-              {GAME_CREDITS.map((item, idx) => (
+              {GAME_CREDITS.map((item, idx) => {
+                const colors = ROLE_COLOR_BANK[idx % ROLE_COLOR_BANK.length]
+
+                return (
                 <li key={idx} className="py-4 flex flex-col md:flex-row md:items-center justify-between gap-2 hover:bg-indigo-900/30 px-3 rounded-lg transition-colors">
                   <div>
                     <span className="font-heading font-black text-lg text-white">{item.title}</span>
                     <span className="mx-2 text-indigo-500 hidden md:inline">•</span>
-                    <span className={`font-bold ${item.roleColor} block md:inline`}>
+                    <span className={`font-bold ${colors.text} block md:inline`}>
                       Role: {item.role} <span className="text-indigo-300 font-normal">{item.roleNote}</span>
                     </span>
                   </div>
                   <div className="text-xs font-bold text-indigo-400 uppercase tracking-wider shrink-0">
-                    {item.studio} <span className="text-yellow-400 font-black ml-2">{item.year}</span>
+                    {item.production}
                   </div>
                 </li>
-              ))}
+              )})}
             </ul>
           </div>
 
@@ -240,18 +263,21 @@ export default function Resume() {
             </div>
 
             <ul className="divide-y-2 divide-indigo-900/80 text-indigo-100 font-sans">
-              {TRAINING_DATA.map((item, idx) => (
+              {TRAINING_DATA.map((item, idx) => {
+                const colors = ROLE_COLOR_BANK[idx % ROLE_COLOR_BANK.length]
+
+                return (
                 <li key={idx} className="py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-1 hover:bg-indigo-900/30 px-3 rounded-lg transition-colors">
                   <span className="font-bold text-white text-base">
-                    <span className={`${item.highlightColor} font-black`}>{item.course}</span> — {item.school}
+                    <span className={`${colors.text} font-black`}>{item.course}</span> — {item.school}
                   </span>
                   <span className="text-xs font-bold text-indigo-400 uppercase">{item.instructor}</span>
                 </li>
-              ))}
+              )})}
             </ul>
           </div>
 
-          {/* CATEGORY 5: SPECIAL SKILLS & ACCENTS */}
+          {/* CATEGORY 5: SPECIAL SKILLS & ACCENTS*/}
           <div>
             <div className="flex items-center gap-3 border-b-4 border-indigo-700 pb-3 mb-6">
               <Award className="w-8 h-8 text-indigo-300" />
@@ -270,6 +296,7 @@ export default function Resume() {
           </div>
 
         </div>
+        
       </section>
     </div>
   );
